@@ -133,6 +133,11 @@ def plot(fname, ax, polar=0, ytick1='index', ytick2=None, replace_rfi = False, *
         y2 = np.arange(vals.shape[0])
 
     im, _ = plot_im(vals, x, y=y, y2=y2, ax=ax, **kwargs)
+    # give the axes meaningful labels: x is the spectral axis, y depends on ytick1
+    ax.set_xlabel('Velocity [km/s]' if 'vel' in S.keys() else 'Frequency [MHz]')
+    ax.set_ylabel({'index': f'integration index ({vals.shape[0]})',
+                   'ra': 'RA [deg]', 'dec': 'Dec [deg]',
+                   'mjd': 'MJD', 'time': 'time (CST)'}.get(ytick1, ''))
     if ytick1=='time':
         from astropy.time import Time, TimezoneInfo
         import astropy.units as u
